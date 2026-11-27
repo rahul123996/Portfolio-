@@ -1,0 +1,192 @@
+/*
+From Uiverse.io by ahmedyasserdev - https://uiverse.io/ahmedyasserdev/cuddly-gecko-77
+MIT License, Copyright (c) ahmedyasserdev (Ahmed Yasser)
+*/
+
+.certificate-flip-card {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  perspective: 1000px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+  .certificate-flip-card {
+    height: 396px;
+  }
+}
+
+.certificate-flip-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.certificate-flip-card.is-flipped .certificate-flip-wrapper {
+  transform: rotateY(180deg);
+}
+
+.certificate-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1.5px solid #bfdbfe;
+  background: linear-gradient(160deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow:
+    0 10px 28px -12px rgba(15, 23, 42, 0.12),
+    0 2px 8px -2px rgba(37, 99, 235, 0.08);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.certificate-flip-card:hover .certificate-flip-face,
+.certificate-flip-card:focus-within .certificate-flip-face {
+  border-color: #3b82f6;
+  box-shadow:
+    0 16px 34px -12px rgba(37, 99, 235, 0.2),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+
+.certificate-flip-front {
+  transform: rotateY(0deg);
+  z-index: 2;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    visibility 0s linear 0s;
+}
+
+.certificate-flip-card.is-flipped .certificate-flip-front {
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    visibility 0s linear 0.5s;
+}
+
+.certificate-flip-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    visibility 0s linear 0.5s;
+}
+
+.certificate-flip-card.is-flipped .certificate-flip-back {
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    visibility 0s linear 0s;
+}
+
+.certificate-flip-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+}
+
+.certificate-flip-back .certificate-flip-content {
+  padding: 0.9rem;
+}
+
+.certificate-flip-front-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.certificate-flip-front-trigger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -3px;
+  border-radius: 1rem;
+}
+
+.certificate-flip-preview-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #dbeafe;
+  background: #f1f5f9;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.certificate-flip-preview-trigger:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.certificate-flip-preview-trigger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.certificate-flip-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.375rem;
+}
+
+.certificate-flip-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-flip-wrapper {
+    transition: transform 0.01ms linear;
+  }
+
+  .certificate-flip-face,
+  .certificate-flip-front,
+  .certificate-flip-back,
+  .certificate-flip-card.is-flipped .certificate-flip-front,
+  .certificate-flip-card.is-flipped .certificate-flip-back {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
